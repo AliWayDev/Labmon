@@ -1,0 +1,24 @@
+name: Nix CI
+
+on: 
+  push:
+  pull_request:
+
+permissions: 
+  contents: read 
+
+jobs: 
+  build: 
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cacheix/install-nix-action@v32
+        with:
+          nix_path: nixpkgs=channel:nixos-24.05
+
+      - name: Build LabMon
+        run: nix-build
